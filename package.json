@@ -1,0 +1,52 @@
+{
+  "name": "kremetorium-sdk",
+  "version": "0.1.0",
+  "description": "Read-only, deterministic Solana infrastructure SDK for execution, liquidity, and economic utility signals.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Kremetorium",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "AUDIT_CHECKLIST.md",
+    "SECURITY_THREAT_MODEL.md",
+    "AUDITOR_TECHNICAL_BRIEF.md"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:integration": "vitest run -c vitest.config.ts --testNamePattern=\"\\[integration\\]\"",
+    "audit": "npm audit --audit-level=high --omit=dev",
+    "check:exports": "ts-prune -p tsconfig.build.json -e -i 'src/index.ts|src/v1.ts'",
+    "ci": "npm run typecheck && npm run lint && npm run test && npm run build && npm run audit && npm run check:exports"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0",
+    "bs58": "^6.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.2",
+    "eslint": "^9.17.0",
+    "eslint-import-resolver-typescript": "^3.6.3",
+    "eslint-plugin-import": "^2.29.1",
+    "ts-prune": "^0.10.3",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8"
+  }
+}
